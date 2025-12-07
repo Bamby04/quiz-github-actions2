@@ -1,0 +1,32 @@
+name: "Ejercicio 5 - Variables, outputs y variables públicas"
+
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  APP_NAME: "Quiz App"
+  VERSION: "1.0.0"
+  API_KEY: "mi-clave-publica-12345"  # Variable pública, no secret
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      timestamp: ${{ steps.create-timestamp.outputs.timestamp }}
+    steps:
+      - name: Imprimir nombre y versión
+        run: |
+          echo "Aplicación: $APP_NAME - Versión: $VERSION"
+
+      - id: create-timestamp
+        name: Crear timestamp
+        run: |
+          echo "timestamp=$(date +%s)" >> $GITHUB_OUTPUT
+          echo "Timestamp creado: $(date +%s)"
+
+  test:
+    needs: setup
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: t_

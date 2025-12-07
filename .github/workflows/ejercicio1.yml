@@ -1,0 +1,22 @@
+name: "Ejercicio 1"
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Imprimir saludo
+        run: |
+          echo "Hola, mi nombre es Williams Saavedra"
+
+      - name: Imprimir fecha y hora
+        run: |
+          date
+
+      - name: Imprimir sistema operativo
+        run: |
+          echo "Sistema operativo: $RUNNER_OS"
