@@ -1,0 +1,16 @@
+{
+  "name": "quiz-github-actions",
+  "version": "1.0.0",
+  "description": "Proyecto de ejercicios de GitHub Actions con tests de calculadora",
+  "main": "calculadora.js",
+  "scripts": {
+    "test": "node test/test-calculadora.js"
+  },
+  "author": "Williams Saavedra",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
